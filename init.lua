@@ -911,12 +911,13 @@ require('lazy').setup({
       signature = { enabled = true },
     },
   },
-
   {
-    'catppuccin/nvim',
-    name = 'catppuccin',
+    'navarasu/onedark.nvim',
     priority = 1000,
-    config = function() vim.cmd.colorscheme 'catppuccin-macchiato' end,
+    config = function()
+      require('onedark').setup { style = 'dark' }
+      require('onedark').load()
+    end,
   },
 
   -- Highlight todo, notes, etc in comments
